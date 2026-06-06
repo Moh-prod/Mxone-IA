@@ -1,0 +1,30 @@
+# MX-ONE AI Expert — Dépendances Python
+# Architecture: RAG + Groq Cloud API (100% sans serveur local)
+# Compatible: Python 3.8+ | Toutes plateformes | Gratuit
+
+# ── Serveur Web ──────────────────────────────────
+flask==3.0.3
+flask-cors==4.0.1
+
+# ── LLM Cloud (Groq API) ─────────────────────────
+# Groq API gratuite: https://console.groq.com
+# Modèle: mixtral-8x7b-32768 (très rapide, gratuit)
+groq>=1.4.0
+python-dotenv==1.0.1
+
+# ── Utilitaires ──────────────────────────────────
+requests==2.32.3
+numpy==1.26.4
+tqdm==4.66.4
+
+# SUPPRIMÉ (plus nécessaire):
+# - Ollama (local)
+# - transformers, torch, torchvision, torchaudio (local)
+# - datasets, peft, accelerate, bitsandbytes (local)
+# 
+# Le système utilise maintenant Groq Cloud API:
+# ✓ Pas de téléchargement de modèles lourd
+# ✓ Pas d'infra locale (Ollama, GPU, etc.)
+# ✓ Déploiement simple: juste .env + requirements.txt
+# ✓ Gratuit: 30 req/min en plan gratuit
+

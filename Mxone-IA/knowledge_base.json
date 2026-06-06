@@ -1,0 +1,632 @@
+{
+  "workbook_pages": [
+    {
+      "page": 1,
+      "content": "MiVoice MX-ONE\nCore Installation and Maintenance Lab Workbook\nSoftware Release 6.0\nIssue 1"
+    },
+    {
+      "page": 2,
+      "content": "MiVoice MX-One Core Installation and Maintenance\nii\nNOTICE\nThe information contained in this document is believed to be accurate in all respects but is not warranted \nby Mitel Networks™ Corporation (MITEL®). The information is subject to change without notice and \nshould not be construed in any way as a commitment by Mitel or any of its affiliates or subsidiaries. Mitel \nand its affiliates and subsidiaries assume no responsibility for any errors or omissions in this document. \nRevisions of this document or new editions of it may be issued to incorporate changes. \nNo part of this document may be reproduced or transmitted in any form by any means – electronic or \nmechanical – for any purpose without written permission from Mitel Networks Corporation. \nTrademarks \nMitel is a registered trademark of Mitel Networks Corporation. \nWindows and Microsoft are trademarks of Microsoft Corporation. \nVMware, vMotion, vCenter, vCloud, vSphere, ESX, and ESXi are trademarks of VMware Incorporated.\nGoogle and the Google logo are registered trademarks of Google Inc.\nFirefox is a registered trademark of the Mozilla Foundation.\nOther product names mentioned in this document may be trademarks of their respective companies and \nare hereby acknowledged \nMiVoice MX-ONE\nRelease 6.0\nOctober, 2014\n© 2015 Mitel Networks Corporation \nPersonal use of this material is permitted. However, permission to reprint/republish this material \nfor advertising or promotional purposes or for creating new collective works for resale or \nredistribution to servers or lists, or to reuse any copy righted component of this work in other \nworks must be obtained from Mitel Networks Corporation."
+    },
+    {
+      "page": 3,
+      "content": "Lab Workbook\niii\nTable of Contents\nModule 2: System installation and basic maintenance ...................................................... 2-1\nLab 1 – Installing the Server 1 operating system and preparing it for the MiVoice MX-One \ninstall................................................................................................................................... 2-1\nLab 2 – Setting up the MiVoice MX-One system on Server 1 .............................................. 2-2\nLab 3 – Adding the second server to the MiVoice MX-One system...................................... 2-4\nLab 4 – Adding the built-in Media Server in MTS................................................................. 2-6\nModule 3: Licensing.............................................................................................................. 3-1\nLab 1 – Finding your Hardware ID....................................................................................... 3-1\nLab 2 – Locating and viewing your license file..................................................................... 3-2\nModule 4: Manager Provisioning ......................................................................................... 4-1\nLab 1 – Installing MP on Server 1........................................................................................ 4-1\nLab 2 – Configuring MTS to use MP for authentication........................................................ 4-3\nLab 3 – Adding MTS in MP.................................................................................................. 4-4\nModule 5: System Backups.................................................................................................. 5-1\nLab 1 – Backing up MP immediately.................................................................................... 5-1\nLab 2 – Backing up MTS immediately through MP .............................................................. 5-2\nLab 3 – Config Mirror & Safety Backup................................................................................ 5-3\nModule 6: Extensions ........................................................................................................... 6-1\nLab 1 – Installing the IP Phone SW Server.......................................................................... 6-1\nLab 2 – Adding the IP Phone SW Server into MTS.............................................................. 6-2\nLab 3 – Creating a default configuration file......................................................................... 6-3\nLab 4 – Creating a user account in MP so you can add extensions (Service Provider)........ 6-4\nLab 5 – Creating an extension............................................................................................. 6-5\nLab 6 – Associating an extension to a user ......................................................................... 6-7\nLab 7 – Configuring the phone to connect to the MiVoice MX-ONE..................................... 6-8\nModule 7: Features ............................................................................................................... 7-1\nLab 1 – Creating a Shared Call Appearance........................................................................ 7-1\nLab 2a – Programming secondary extensions..................................................................... 7-3\nLab 2b – Programming secondary extensions ..................................................................... 7-4"
+    },
+    {
+      "page": 4,
+      "content": "MiVoice MX-One Core Installation and Maintenance\niv\nLab 3 – Programming a personal number list ...................................................................... 7-5\nLab 4 – Programming a hunt group and members............................................................... 7-6\nLab 5 – Programming a pickup group and members ........................................................... 7-7\nModule 8: Call Routing ......................................................................................................... 8-1\nLab 1 – Creating SIP trunks to a CO (Optional)................................................................... 8-1\nLab 2 – Creating a SIP trunk, TIE connection to another system (Optional) ........................ 8-3\nModule 9: Alarm and Fault Handling ................................................................................... 9-1\nLab 1 – Checking and clearing system alarms..................................................................... 9-1\nLab 2 – Viewing System Logs ............................................................................................. 9-2\nLab 3 – Directory Number Trace.......................................................................................... 9-3\nLab 4 – SIP Trunk (Program Unit) Trace ............................................................................. 9-4\nModule 10: Redundancy..................................................................................................... 10-1\nLab 1 – Configure a new server and add it to the MX-ONE (Optional)............................... 10-1\nLab 2 – Create a Standby Server and Cluster (Optional)................................................... 10-3\nLab 3 – Configure Fallback and View Cluster Status ......................................................... 10-4\nLab 4 – Backup, Shutdown and Failover (Optional)........................................................... 10-5\nModule 11: Redundancy..................................................................................................... 11-1\nLab 1 – Configure an Emergency Destination.................................................................... 11-1\nLab 2 – Configure a Telephony Domain and Test A-Number Presentation........................ 11-2"
+    },
+    {
+      "page": 5,
+      "content": "Module 2: System installation and basic maintenance\n2-1\nModule 2: System installation and basic maintenance\nLab 1 – Installing the Server 1 operating system and preparing it for \nthe MiVoice MX-One install\nStep Task Expected Result \n1 Mount the MiVoice MX-One ISO in vmware for your \nServer 1 virtual machine.\nNote: This step may not be required. Your instructor will \ninform you of this.\n2 At the prompt type Install and wait for it to complete \n(approx.: 20mins).\nNote: This step may not be required. Your instructor will \ninform you of this.\n3 Once you get the linux login prompt. Use the following \ninformation for your first login.\nUsername: root\nPassword: changeme\n(this will be changed during the MiVoice Mx-One setup).\n4 Type yast and ENTER.\n5 In the left menu, select Hardware.\n6 Press the TAB key.\n7 Select Keyboard Layout.\n8 Press ENTER.\n9 Highlight the desired keyboard layout from the list (e.g.: \nEnglish (US) or English (UK)).\n10 Press TAB four times and then ENTER or simply press \nAlt-O to accept the change.\n11 In the left menu, select System.\n12 Press the TAB key.\n13 Select Date and Time.\n14 In the left menu, select your region and press ENTER.\n15 Press TAB to go to the Time Zone list.\n16 Select the Time Zone you wish to use.\n17 Press TAB four times and then ENTER or simply press \nAlt-O to accept the change.\n18 Once it's done making the changes, press ALT-Q to exit.\n19 Type reboot at the prompt."
+    },
+    {
+      "page": 6,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n2-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2 – Setting up the MiVoice MX-One system on Server 1\nStep Task Expected Result \n1 At the linux Login prompt, use the following to log in:\nUsername: root\nPassword: changeme\n2 Once connected, type in net_setup and ENTER to \nbegin the installation\n3 Select Yes to configure the server now\n4 Select option 1 on this screen (Master server (Lim1)) \nand press ENTER\n5 Select the trial license type. (Feature based) and press \nENTER\n6 You will be prompted for an @Mitel.com email address. \nFor this course, you can enter anything in this field.\n7 Select option 1 (Configure only ipv4) and press \nENTER\n8 Enter the IP address information on this page.\n(Do NOT press enter or tab at this point. Navigate \nbetween the different fields using the arrow keys)\nThe information required will be provided to you by \nyour instructor. \n9 Once done, press tab to highlight the OK button and \npress ENTER\n10 Select the system location (Market) and press ENTER\n11 If an NTP server was configured skip steps 10 and 11\n12 Select the correct date and press ENTER\n13 Select the correct time and press ENTER\n14 Leave the QoS settings as default and press ENTER\n15 Enter a new root password (You MUST use the arrow \nkeys to navigate between the fields)\n16 Confirm the new root password\n17 Enter a password for the mxone_admin user\n18 Confirm the mxone_admin password\n19 Enter a password for the mxone_user user\n20 Confirm the mxone_user password\n21 Press TAB to select the OK button and then press \nENTER\n22 Select NO and press ENTER"
+    },
+    {
+      "page": 7,
+      "content": "Module 2: System installation and basic maintenance\n2-3\n23 Verify that your settings match what was provided by the \ninstructor. If they are correct select Yes and press \nENTER to accept them. If they are not the same, use the \narrow keys to select NO and then press ENTER. You \nwill now need to start the configuration again.\nNote: These settings cannot be changed after this point \nwithout re-installing the system.\n24 When the prompt Press “c” to continue when data for \nall servers are present is displayed DO NOT press \nanything and move on to Lab 3 to add your secondary \nserver"
+    },
+    {
+      "page": 8,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n2-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 3 – Adding the second server to the MiVoice MX-One system\nStep Task Expected Result \n1 Return to Lab 1 and follow the steps to set the Keyboard \nand Date/Time zone for your second server\n2 At the linux Login prompt, use the following to log in:\nUsername: root\nPassword: changeme\n3 Once connected, type in net_setup and ENTER to begin \nthe installation\n4 Select Yes to configure the server now\n5 Select option 2 on this screen Other server (Other Lims)\nand press ENTER\n6 Select option 1 (Configure only ipv4) and press ENTER\n7 Enter the IP address information on this page.\n(Do NOT press enter or tab at this point. Navigate \nbetween the different fields using the arrow keys)\nThe information required will be provided to you by \nyour instructor. \n8 Once done, press tab to highlight the OK button and press \nENTER\n9 Enter a new root password (This MUST be the same as \non the main server)\n10 Confirm the new root password\n11 Enter a password for the mxone_admin user\n12 Confirm the mxone_admin password\n13 Enter a password for the mxone_user user\n14 Confirm the mxone_user password\n15 Press TAB to select the OK button and then press \nENTER\n16 Select NO and press ENTER\n17 Verify that your settings match what was provided by the \ninstructor. If they are correct select Yes and press ENTER\nto accept them. If they are not the same, use the arrow \nkeys to select NO and then press ENTER. You will now \nneed to start the configuration again.\nNote: These settings cannot be changed after this point \nwithout re-installing the system.\n18 When the prompt Action from this server SUCCESSFUL \nContinue installation from Master Server! is displayed \nleave this server and return to the server 1 interface"
+    },
+    {
+      "page": 9,
+      "content": "Module 2: System installation and basic maintenance\n2-5\n19 Ensure that both servers are listed on the screen under \nNew server data file(s) received from:\nDo not continue with \nthe installation if they \nare not both present\n20 Type c to continue\n21 Ensure that both servers are selected to be included in the \nsystem [*] and select OK\n22 Leave the server numbers as default and select OK The installation will \ntake approx. 5–10 \nmins to complete\n23 You will see an Installation finished successfully\nmessage and be returned to the # prompt when complete"
+    },
+    {
+      "page": 10,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n2-6 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 4 – Adding the built-in Media Server in MTS\nStep Task Expected Result \n1 Connect to your MX-ONE MTS web interface by \nopening a web browser (e.g. Chrome, Internet \nExplorer, etc.) and in the address bar type: \nhttp://SystemIPAddress/mts\nYou will be presented with \nthe Manager Telephony \nSystem (MTS) login page\n2 Log into MTS using your mxone_admin account\n3 Click on the System menu\n4 Click on the Hardware sub menu\n5 Click on Media Gateway which appears on the left \nsidebar.\n6 Click the Add button\n7 Choose Server 1 from the dropdown \n8 Confirm that MGU is selected Number of MGU's\nis set to 1\n9 Click Next\n10 Select the Media Gateway (MGW) address from \nthe dropdown (ie. A)\n11 Under Classless Inter-Domain Routing enter the \nIP address of the Media Gateway into the Control \nData and Media Data fields. As this is an internal \nMedia Gateway it will be your system IP address.\nNote: This needs to be in CIDR format e.g. \n<IPAddress>/24\n12 Under Default GW enter the IP address of your \ndefault gateway.\n13 Click Apply\n14 Click Done Once clicked, on the Media \nGateway screen, you should \nsee a green circle next to \nMGU in the Type column to \nconfirm it is connected \ncorrectly.\n15 Repeat steps 6 to 14 ensuring to add this Media \nGateway to Server 2 (Step 7) and putting in your \nsecond servers IP address in Step 11."
+    },
+    {
+      "page": 11,
+      "content": "Module 3: Licensing\n3-1\nModule 3: Licensing\nLab 1 – Finding your Hardware ID\nStep Task Expected Result \n1 Connect to your MX-ONE MTS web interface by opening a \nweb browser (e.g. Chrome, Internet Explorer, etc.) and in \nthe address bar type: \nhttp://SystemIPAddress/mts\n2 Log into MTS using your mxone_admin account\n3 Select Tools and click on Command Line.\nNote: if you have pop-up blocker enabled the window may \nbe blocked from opening.\nThe command line \nwindow will open in \na new browser \nwindow.\n4 Type in license_status -s in the command dialog box and \nclick Apply\nYour Hardware ID \nwill be displayed."
+    },
+    {
+      "page": 12,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n3-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2 – Locating and viewing your license file\nStep Task Expected Result \n1 Open WinSCP and enter the following options:\nFile Protocol : SFTP\nHost name : <SystemIPAddress>\nPort Number : 22\nUser name : mxone_admin\nPassword : password as configured in module 2\n2 If prompted to add host key to cache select Yes.\n3 On the right hand side of the screen select the folder icon \nnext to mxone_admin to open a directory.\n4 In the Open directory field type /etc/opt/eri_sn and click \nOK.\n5 Double click the software version folder for your system \ne.g. 16.0.0.0.55\n6 Locate the lic.dat file This is the file that is \nto be replaced when \nupdating the license \nfile.\n7 Log into MTS using your mxone_admin account\n8 Select Tools and click on Command Line.\nNote: if you have pop-up blocker enabled the window may \nbe blocked from opening.\n9 To view the license file type\nlicense_print –file \n/etc/opt/eri_sn/<softwareversion>/lic.dat and click \nApply\n10 Type in license_status to view the current system license \nand click Apply\n11 At the top of the output identify the License File sequence \nnumber\nNew license files \nadded to the system \nmust be a higher \nsequence number \nthan the file currently \nin use"
+    },
+    {
+      "page": 13,
+      "content": "Module 4: Manager Provisioning\n4-1\nModule 4: Manager Provisioning\nLab 1 – Installing MP on Server 1\nStep Task Expected Result \n1 Open PuTTY and enter the following information:\nHost Name: <SystemIPAddress>\nPort: 22\nConnection Type: SSH\nClick Open\n2 When prompted at the PuTTY Security Alert click Yes\n3 At the login as: prompt login using the mxone_admin\naccount\n4 At the mxone_admin@systemname:~> prompt type \nsu to change to the superuser (root) account.\n5 When prompted enter the root account password You will now be presented \nwith a different colour #\nprompt\n6 Type mxone_maintenance and ENTER\n7 Using the arrow keys scroll down to addon_software\nand select OK\n8 Scroll to install_upgrade and select OK\n9 Scroll to Manager_Provisioning_VersionNumber\nand press the space bar to select (*) and press OK\n10 Press the space bar to select the installation location \nand select OK\n11 When prompted press any key\n12 When prompted to install Manager Provisioning select \nYes\nManager Provisioning \n(MP) will install, approx. 2-\n3 mins\n13 When prompted, create the Manager Provisioning \nAdmin account.\nEnter any first name and last name and the userid \nprovided by your instructor\n14 Enter the password provided by your instructor \n15 Confirm the password provided by your instructor\n16 Enter the Department and Location as provided by \nyour instructor\nThere will be a short \npause (approx. 1 min)"
+    },
+    {
+      "page": 14,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n4-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\n17 Select Yes to restart MP and MTS You will see an \nInstallation Finished\nmessage on the screen \nand be taken back to the #\nprompt when complete\n18 Connect to your MX-ONE MP web interface by opening \na web browser (e.g. Chrome, Internet Explorer, etc.) \nand in the address bar type: \nhttp://SystemIPAddress\nYou should see the \nManager Provisioning \nlogin web page\n19 Login using the MP Administrator account created in \nStep 13. \nYou should be able to \nlogin."
+    },
+    {
+      "page": 15,
+      "content": "Module 4: Manager Provisioning\n4-3\nLab 2 – Configuring MTS to use MP for authentication\nStep Task Expected Result \n1 Open PuTTY and enter the following information:\nHost Name: <SystemIPAddress>\nPort: 22\nConnection Type: SSH\nClick Open\n2 When prompted at the PuTTY Security Alert click \nYes\n3 At the login as: prompt login using the \nmxone_admin account\n4 At the mxone_admin@systemname:~> prompt \ntype su to change to the superuser (root) account.\n5 When prompted enter the root account password\n6 Type webserver_config and ENTER\n7 Scroll to B Set MTS to authenticate to MP or Linux\nand OK\n8 Scroll to B Change TO MP authentication and OK\n9 Select A Use HTTP and OK\n10 Enter your system IP address and OK\nNote: This should be the IP address of the server \nyou installed MP on\n11 At the prompt press ENTER\n12 When prompted to restart the web server (jboss) \nselect Yes\n13 When this is finished press ENTER to close the \ndialogue box"
+    },
+    {
+      "page": 16,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n4-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 3 – Adding MTS in MP\nStep Task Expected Result \n1\nLog into MP using your MP Administrator account \ncreated in Lab 1\n2 Click on the System tab then the Subsystem tab\n3 Click Add\n4 Enter the following information:\nSubsystem Type: Telephony System\nSubsystem Name: Provided by your instructor\nIP Address: <SystemIPAddress>\nUser ID: The MP Administrator account\nPassword: Password for this account\nConfirm Password: Password for this account\nClick Apply\n5 Click Done"
+    },
+    {
+      "page": 17,
+      "content": "Module 5: System Backups\n5-1\nModule 5: System Backups \nLab 1 – Backing up MP immediately\nStep Task Expected Result \n1 Open WinSCP and enter the following options:\nFile Protocol : SFTP\nHost name : <SystemIPAddress>\nPort Number : 22\nUser name : mxone_admin\nPassword : password as configured in module \n2\n2 If prompted to add host key to cache select Yes.\n3 On the right hand side of the screen select the folder \nicon next to mxone_admin to open a directory.\n4 In the Open directory field type /var/opt/eri_mp and \nclick OK.\nYou will see that this \nfolder is empty.\n5 Log into the MP webpage using your MP Administrator\naccount\n6 Click on the System tab then the Data management\ntab\n7 Click Backup & Restore on the left hand menu\n8 Click the Backup button\n9 Click Apply. A Backup with \nTimestamp will be \nlisted when complete\n10 Go back to the WinSCP window and from the top menu \nselect Remote and Refresh \nYou will see the \nbackup file now listed \nin the /var/opt/eri_mp \nfolder"
+    },
+    {
+      "page": 18,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n5-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2 – Backing up MTS immediately through MP\nStep Task Expected Result \n1 Open WinSCP select the folder icon to open a \ndirectory.\n2 In the Open directory field type /var/opt/eri_sn and \nclick OK.\n3 Double click the folder labelled with the software \nversion e.g. 16.0.0.0.55\n4 Double click the xdata folder\n5 There will be a folder labelled xdata_1_<timestamp> This is a backup taken \nautomatically during \ninstallation\n6 From the MP webpage select System and then \nSubsystem\n7 Under the Subsystem Name column click the backup \nbutton \nWhen completed you \nwill see a Backup \noperation successful\nmessage.\n8 Go back to the WinSCP window and from the top menu \nselect Remote and Refresh\n9 There will now be a new xdata_1_<timestamp> folder \ncontaining the latest backup"
+    },
+    {
+      "page": 19,
+      "content": "Module 5: System Backups\n5-3\nLab 3 – Config Mirror & Safety Backup\nStep Task Expected Result \n1 Open a PuTTY session \n2 At the login as: prompt login using the mxone_admin\naccount\n3 At the mxone_admin@systemname:~> prompt type su to \nchange to the superuser (root) account.\n4 When prompted enter the root account password\n5 Type config_mirror and ENTER You will see a \nConfig mirror \ncompleted\nmessage.\n6 Open WinSCP select the folder icon to open a directory.\n7 In the Open directory field type /mxone/mirror and click \nOK.\n8 Double click the folder labelled with the software version \ne.g. 16.0.0.0.55\n9 You will see a folder with a Date/Timestamp that contains \nthe mirrored configuration file\nThis is the config \nmirror backup\n10 At the PuTTY command prompt type cd /etc/opt/eri_sn and \nENTER\n11 Type mc to open Midnight Commander\nNote: Midnight Commander is a feature rich visual file \nmanager included in SUSE Linux, it's used to copy, move, \nedit and delete files and directory trees, search for files and \nrun commands.\nThe screen will \nchange to the MC \ninterface\n12 Using the arrow keys scroll down to @satefy_~up.conf and \npress F4\n13 Scroll down to where the file states Include: /mxone/mirror This indicates that \nthe config mirror \nbackup file will be \nincluded in the \nsafety backup\n14 Add the following lines to the config file to include these in \nthe safety backup:\nInclude: /etc/opt/eri_sn\nInclude: /var/opt/eri_mp_config\nInclude: /var/opt/eri_mp\n15 Press F2 to save and press Save\n16 Press F10 twice and select Yes to exit Midnight \nCommander"
+    },
+    {
+      "page": 20,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n5-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\n17 At the prompt type eri_sn_safety_backup and ENTER\n18 In WinSCP navigate to folder /local/home/mxone_admin\nand you will see the safety backup file called\neri_sn_backup_Date-Time\nYou may need to \nselect Remote and \nRefresh to update \nthe folder\n19 Using WinSCP copy the file to the C: drive of the windows \nPC"
+    },
+    {
+      "page": 21,
+      "content": "Module 6: Extensions\n6-1\nModule 6: Extensions\nLab 1 – Installing the IP Phone SW Server\nStep Task Expected Result \n1 Double click the IP Phone SW Server \nSetup executable file.\n2 If prompted with a Security Warning as the \n.exe is from an Unknown Publisher select \nRun\n3 Select the Installer Language (English) and \nclick OK\n4 Click Next\n5 Click I Agree to accept the License \nAgreement\n6 Enter the port number 8080 and click Next\n7 When prompted for a Username and \nPassword leave both options blank\n8 Select Yes to continue without configuring \nan administrator\n9 Accept the default Destination Folder and \nclick Install\nThe installation only takes seconds \nto complete\n10 When complete click Next\n11 Click Finish\n12 Open windows explorer and navigate to the \nRoot folder of the newly installed Tomcat \nweb service\ne.g. c:\\Program Files \n(x86)\\Aastra\\IPPhoneServer\\apache\u0002tomcat-7.0.33\\webapps\\ROOT\n13 Right click in the ROOT folder and select \nNew > Folder\n14 Name the folder aastra67xxi\n15 Close windows explorer"
+    },
+    {
+      "page": 22,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n6-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2 – Adding the IP Phone SW Server into MTS\nStep Task Expected Result \n1 Log into MTS using your MP administrator\naccount\n(You can log in directly using \nhttp://<SystemIPAddress>/mts or via the \nsubsystem link in MP)\n2 Select Telephony from the top menu\n3 Select IP Phone from the sub menu\n4 Select SW Server from the left side menu\n5 Click the Add button\n6 Enter the following information\nServer Name: IPPhoneSWServer\nIP Address: IP address of the server used \nin Lab 1\nPort Number: 8080\n7 Click Apply\n8 Click Done"
+    },
+    {
+      "page": 23,
+      "content": "Module 6: Extensions\n6-3\nLab 3 – Creating a default configuration file\nStep Task Expected Result \n1 Remaining in MTS > Telephony > IP \nPhone\n2 Select Configuration file from the left side \nmenu\n3 Click the Add button\n4 Set the following information\nIP Phone Server: IPPhoneSWServer\nFolder Type: Default folder\nIP Phone Family: Aastra SIP DeskPhones\nProtocol: SIP\n5 Click Next Note: If you experience an error \nduring this step go to the \naastra67xxi folder and add a blank \ntext document\n6 On the Select Models step, leave as \ndefault and click Next\n7 On the General Settings step, leave as \ndefault and click Next\n8 On the Model Specific Settings step, \nleave as default and click Apply\n9 Click Done"
+    },
+    {
+      "page": 24,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n6-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 4 – Creating a user account in MP so you can add extensions \n(Service Provider)\nStep Task Expected Result \n1 Log into MP using your MP Administrator\naccount\n2 Click on the Users Tab, followed by the \nUser tab\n3 Click Add\n4 Enter any First Name and Last Name e.g. \nService Provider\n5 Enter the User Id and Password as \nprovided by the instructor\n6 Click on your Department and click the -->\nbutton to move it to the Selected column\n7 Click Apply\n8 Click Done\n9 From the top level tab menu select \nAdministrators followed by Administrator\n10 Click Add and in the User Name(s) field \ntype * and click Search\nThe Service Provider account \nshould be listed\n11 Select the Service Provider account you \nhave created\nA settings window will appear\n12 From Security Profile select Service \nProvider \n13 Under Access to Department(s) click All \nand move to the selected column\n14 Under Access to Subsystems in \nLocation(s) click All\n15 Click Apply\n16 Click Done"
+    },
+    {
+      "page": 25,
+      "content": "Module 6: Extensions\n6-5\nLab 5 – Creating an extension\nStep Task Expected Result \n1 Log into MTS using your MP administrator account\n2 Click on Number Analysis followed by Number Plan\n3 Click on Number Series followed by Add\n4 Ensure that Internal Numbers is selected and click Next\n5 In the Directory Numbers: field enter the number range \nallocated to your system (provided by the instructor) in the \nformat xxxx-yyyy e.g. 1000-2000\n6 Click Apply\n7 Click Done\n8 From the top level menu select Telephony followed by \nExtensions\n9 Click on Common Service Profiles and click Add\n10 In CSP Name enter SIP Extensions and click Next\n11 On the Number Presentation Category page accept the \ndefaults and click Next\n12 On the Traffic Category page accept the defaults and click \nNext\n13 On the Service Category page check to enable the following \noptions:\nAllow Individual Do Not Disturb\nService License: Free Seating\nClick Next\n14 On the Call Diversion Category page set the following options:\nAllow Follow Me\nOrigin is an Internal Extension:\nIndividual Diversion Position\nOrigin is a Public External Line: Individual Diversion Position\nOrigin is a Private External Line: Individual Diversion Position\nAllow Diversion on Busy\nAllow Diversion on No Answer"
+    },
+    {
+      "page": 26,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n6-6 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nClick Next\n15 On the Routing Category page accept the defaults and click \nApply\n16 Click Done\n17 Log into MP using your Service Provider account\n18 Click the Services tab followed by Extension\n19 Click Add\n20 Under Feature Level select Premium and click Next\n21 From the Extension Number Range ensure your directory \nnumbers created in the Number Plan are listed\n22 Select a number from the Extension Number drop down list as \nprovided by your instructor\n23 From the Server Number drop down list select 1\n24 Ensure the CSP you created is listed against the Common \nService Profile:\n25 Click Apply\n26 Click Done\n27 Repeat steps 19 to 26 for at least one other extension as \ndirected by your instructor"
+    },
+    {
+      "page": 27,
+      "content": "Module 6: Extensions\n6-7\nLab 6 – Associating an extension to a user\nStep Task Expected Result \n1 Log into MP using your Service Provider account\n2 Click on the Users Tab, followed by the User tab\n3 Click Add\n4 Fill in the First Name and Last Name\n5 In the User Id field enter the users extension \nnumber\n6 Assign and confirm a Password for the user\n7 Select the Department and click Next\n8 In the Assign Existing Extension: section type \nthe users Extension Number as created in Lab 5\n9 Click Apply\n10 Click Done\n11 Repeat steps 3 to 10 for all extensions created in \nLab 5\n12 Extensions can be created at the same time as \nadding users rather than associating them later to \ndo this follow steps 3 to 7 above\n13 On the service Summary window click the Add\nbutton next to Add New Extension:\n14 Select the Telephony System and Feature Level\n(Premium) and click Next\n15 Set the required settings the same as in Lab 5 and \nclick Continue\n16 Ensure the new extension is listed under \nAssigned Extensions and click Apply\n17 Click Done"
+    },
+    {
+      "page": 28,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n6-8 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 7 – Configuring the phone to connect to the MiVoice MX-ONE\nStep Task Expected Result \n1 Identify the local IP address of your SIP devices \neither from your DHCP server or going into the \nNetwork Settings section of the physical handset\nIf required the default \nadmin password is 22222\n2 From your local PC browse to the IP address of one \nof your SIP sets\n3 When prompted for a username and password use \nthe following default credentials:\nUser name admin\nPassword 22222\n4 When logged in you will be taken to the System \nInformation page if anything is listed under SIP \nStatus then go to step 5. If not skip to step 11\n5 From the left hand menu go to Operation > Reset\n6 Next to Restore to Factory Defaults click on \nRestore\n7 When prompted click OK You will be prompted to \nrestart the phone\n8 Go back to Operation > Reset and click the Restart\nbutton\n9 Click OK The phone will reset \napprox. 2-3 mins\n10 When the set is back up log back in to the webpage\n11 From the left hand menu select Advanced Settings \n> Configuration Server\n12 Set the following parameters:\nDownload Protocol HTTP\nHTTP Server Provided by instructor\nHTTP Path aastra67xxi\nHTTP Port Provided by instructor\nHTTP server address in \nthe training environment is \nyour MBG public IP \naddress\n13 Click Save Settings Wait for the Provisioning \ncomplete message\n14 Go to Operation > Reset and click the Restart\nbutton\n15 When prompted click OK You will be prompted to \nrestart the phone\n16 When the set is back up log back in to the webpage"
+    },
+    {
+      "page": 29,
+      "content": "Module 6: Extensions\n6-9\n17 From the left hand menu select Advanced Settings \n> Global SIP\nYour system IP address \nshould be listed as the \nProxy Server address. If \nnot your set has not picked \nup its configuration file and \nyou should correct this \nbefore continuing.\n18 Set the following parameters:\nBasic SIP Authentication Settings\nPhone Number <Extension Number>\nCaller ID <Extension Number>\nAuthentication Name <Extension Number>\nPassword Provided by instructor\nBasic SIP Network Settings\nProxy Server Provided by instructor\nRegistrar Server Provided by instructor\nThe server IP addresses in \nthe training environment \nare your MBG public IP \naddress\n19 Click Save Settings Wait for the Provisioning \ncomplete message\n20 Go to Advanced Settings > Line 1\n21 Remove Not Configured from the Phone Number \nfield\n22 Click Save Settings Wait for the Provisioning \ncomplete message\n23 To confirm your set is registered correctly go to \nStatus > System Information and under SIP \nStatus you should see your SIP Account e.g. \nxxxx@yyyy.yyyy.yyyy.yyy:5060 with a status of \nRegistered\n24 Repeat steps 2 to 19 for all your configured sets\n25 Once all sets are Registered you should be able to \nmake test calls between sets"
+    },
+    {
+      "page": 31,
+      "content": "Module 7: Features\n7-1\nModule 7: Features\nLab 1 – Creating a Shared Call Appearance\nStep Task Expected Result \n1 Log into MP using your Service Provider account\n2 Click on the Services Tab, followed by the \nExtension tab\n3 In the Enter Extension Number(s) field enter one \nof your directory numbers to add the SCA key to\n4 Click View\n5 Click on the Pencil icon to edit your extension or \nclick in the box to select it and click Change\n6 Scroll down to the Function Keys > Phone Type:\nand select your set type from the dropdown list\nThe set type is listed above \nin the Logged On Status:\nsection\n7 Then beside Function Keys: and click the \nChange button\n8 Select the L1 Key The key settings appear in \nthe top right of the screen\n9 From the Function: drop down list select SCA –\nShared call appearance\n10 In the Key Label: and Cloned Extension \nNumber: fields enter your extension number\n11 Click OK\n12 Click Continue\n13 Click Apply\n14 Click Done\n15 In the Enter Extension Number(s) field enter a \ndifferent directory number to have the SCA key \nappear on\n16 Click View\n17 Click on the Pencil icon to edit your extension or \nclick in the box to select it and click Change\n18 Scroll down to the Function Keys > Phone Type:\nand select your set type from the dropdown list\n19 Then beside Function Keys: and click the \nChange button\n20 Select an unused Softkey and set the Function:\nto SCA – Shared Call Appearance"
+    },
+    {
+      "page": 32,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n7-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\n21 In the Key Label: and Cloned Extension \nNumber: fields enter your first extension number\n22 Click OK\n23 Click Continue\n24 Click Apply\n25 Click Done\n26 Test the new SCA extension by dialing it from a \nthird extension. Both sets should ring.\n27 Remove the SCA programming before the next lab This is to ensure that \nprogramming in this lab is \nnot confused with any in the \nfollowing labs"
+    },
+    {
+      "page": 33,
+      "content": "Module 7: Features\n7-3\nLab 2a – Programming secondary extensions\nStep Task Expected Result \n1 Log into MP using your Service Provider account\n2 Click the Services tab followed by Extension\n3 Click Add\n4 Under Feature Level select Premium and click \nNext\n5 From the Extension Number Range ensure your \ndirectory numbers created in the Number Plan are \nlisted\n6 Select a free number from the Extension Number \ndrop down list\nNote: this number will not be \nassigned to a physical set\n7 From the Server Number drop down list select 1\n8 Ensure the CSP you created is listed against the \nCommon Service Profile:\n9 At the bottom of the page click the Advanced…\nbutton\n10 Scroll down to Parallel Ringing and enter one of \nyour existing extensions into the Secondary \nDirectory Number 1: field\n11 Click Apply\n12 Click Done\n13 Make a test call from one of your sets to the newly \ncreated extension number. The extension \nconfigured in step 10 should ring\n14 Remove the Secondary Extension programming \nbefore the next lab\nThis is to ensure that \nprogramming in this lab is \nnot confused with any in the \nfollowing labs"
+    },
+    {
+      "page": 34,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n7-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2b – Programming secondary extensions\nStep Task Expected Result \n1 Log into MP using your Service Provider account\n2 Click the Services tab followed by Extension\n3 In the Enter Extension Number(s) field enter one \nof your directory numbers to add the Secondary \nExtension to\n4 Click View\n5 Click on the Pencil icon to edit your extension or \nclick in the box to select it and click Change\n6 At the bottom of the page click the Advanced…\nbutton\n7 Scroll down to Parallel Ringing and enter one of \nyour other extensions into the Secondary \nDirectory Number 1: field\n8 Click Apply\n9 Click Done\n10 Test the new Secondary Extension by dialing it \nfrom a third extension. Both sets should ring.\n11 Remove the Secondary Extension programming \nbefore the next lab\nThis is to ensure that \nprogramming in this lab is \nnot confused with any in the \nfollowing labs"
+    },
+    {
+      "page": 35,
+      "content": "Module 7: Features\n7-5\nLab 3 – Programming a personal number list\nStep Task Expected Result \n1 Log into MP using your Service Provider account\n2 Click the Services tab followed by Extension\n3 In the Enter Extension Number(s) field enter one \nof your directory numbers to add a personal \nnumber list to\n4 Click View\n5 Click on the Pencil icon to edit your extension or \nclick in the box to select it and click Change\n6 Scroll down to the Personal Number > Personal \nNumber List: and click Edit..\n7 Click the pencil icon next to List Number 1\n8 In General Data > List Name: assign a name to \nthis profile\n9 In Call Sequence 1 set the following parameters:\nNumber: Its own extension\nRing Duration [s]: 5\nIf Number Busy Go To: Next sequence\n10 In Call Sequence 2 set the Number: to one of \nyour other extensions\n11 Click Continue\n12 Click Continue\n13 Click Apply\n14 Click Done\n15 Test the new Personal Number List by dialing it \nfrom a third extension. The first set should ring for \n5 seconds before moving to the extension defined \nin Call sequence 2\n16 Remove the Personal Number List programming \nbefore the next lab\nThis is to ensure that \nprogramming in this lab is \nnot confused with any in the \nfollowing labs"
+    },
+    {
+      "page": 36,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n7-6 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 4 – Programming a hunt group and members\nStep Task Expected Result \n1 Log into MTS using your MP Administrator\naccount\n2 Click the Telephony tab followed by Groups\n3 Click on Hunt Group and click Add\n4 Ensure your internal directory numbers are listed \nnext to Available Directory Number Intervals:\nand click Next\n5 Select a Directory Number: from the drop down \nlist\n6 Set the Member Selection Order: to Longest \nfree: and click Next\n7 Assign a name to the group and click Apply\n8 Click Done\n9 From the left hand menu click on Hunt Group \nMember\n10 Click the pencil next to the Hunt Group you have \njust created\n11 In the Member: field add two of your extensions in \nthe format xxxx-yyyy and click Apply\n12 Click Done You may need to wait \napprox. 30 seconds before \ntesting\n13 Test the new Hunt Group by dialing it from a third \nextension. Answer the call on the ringing extension \nand hang up. Dial the group again and it should \nring on the second extension in the group.\n14 Remove the Hunt Group programming before the \nnext lab\nThis is to ensure that \nprogramming in this lab is \nnot confused with any in the \nfollowing labs"
+    },
+    {
+      "page": 37,
+      "content": "Module 7: Features\n7-7\nLab 5 – Programming a pickup group and members\nStep Task Expected Result \n1 Log into MTS using your MP Administrator\naccount\n2 Click the Telephony tab followed by Groups\n3 Click on Pickup Group and click Add\n4 Configure the following parameters:\nGroup Number: 1\nGroup Name: Pickup Group 1\nServer Number: 1\nMembers: Add two of your extensions\n5 Click Apply\n6 Click Done\n7 To identify the feature code to use for Group Call \nPickup go to Number Analysis > Number Plan > \nService Codes and look for the code for \"Take own \ncall on another multiple terminal, Answer common bell, \nGroup call pickup or Night bell (common procedure)\"\n8 Test the new Pickup Group by dialing one of the \nextensions in the group from a third extension. \nWhile it is ringing dial the relevant service code \nfrom the other extension in the group and you \nshould pick up the call.\nThis does not work with \nremote devices at present \ndue to limitations on the \nMBG.\n9 Remove the Pickup Group programming before \nthe next lab\nThis is to ensure that \nprogramming in this lab is \nnot confused with any in the \nfollowing labs"
+    },
+    {
+      "page": 39,
+      "content": "Module 8: Call Routing\n8-1\nModule 8: Call Routing \nLab 1 – Creating SIP trunks to a CO (Optional)\nStep Task Expected Result \n1\nLog into MTS using your MP Administrator\naccount\n2 Click the Number Analysis tab followed by \nNumber Plan\n3 From the left hand menu click on Number Series\nand click Add\n4 Select External numbers and click Next\n5 In the External Destination field type the leading \ndigit used to access the SIP Trunk e.g. 90\n6 Click Apply\n7 Click Done\n8 From the top menu select the Telephony tab \nfollowed by External Lines\n9 From the left hand menu click on Route and click \nAdd\n10 From the drop down list select IP Public, SIP A Profile Name: box \nappears\n11 Leave the Profile Name: as default and click Next\n12 Configure the following parameters:\nRoute Name: Assign a logical name\nRoute Number: 1\nNumber of Trunks: Provided by instructor\nRemote Proxy IP: Provided by instructor\nServer Numbers: 1\n13 Click Apply\n14 Click Done\n15 Click on the Pencil icon to edit your new route or \nclick in the box to select it and click Change\n16 Select the IP Public, SIP tab and in the Incoming \nTraffic section set Type of Accepted Calls: to \nRemote IP\n17 In the Addresses or Numbers to Match \nIncoming Call: section type the Remote Proxy IP \naddress used in step 12\n18 Click Apply"
+    },
+    {
+      "page": 40,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n8-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\n19 Click Done\n20 From the left hand menu click on Destination and \nclick Add\n21 Ensure that Destination is selected and click Next\n22 Ensure the external number series you just created \nis in the Destination: drop down list\n23 Ensure your Route you just created is in the Route \nName: drop down list\n24 Click Next\n25 Set the Start Position for Digit Transmission to \n2\nThis ensures your external \nleading digit is not sent to \nthe far end\n26 Click Apply\n27 Click Done\n28 Test the SIP Trunks by dialing a test number \nprovided by your instructor."
+    },
+    {
+      "page": 41,
+      "content": "Module 8: Call Routing\n8-3\nLab 2 – Creating a SIP trunk, TIE connection to another system \n(Optional)\nStep Task Expected Result \n1\nLog into MTS using your MP Administrator account\n2 Click the Number Analysis tab followed by Number \nPlan\n3 From the left hand menu click on Number Series and \nclick Add\n4 Select External numbers and click Next\n5 In the External Destination field type the leading digit \nused to access the other system SIP Trunk i.e. The \nleading extension digits\n6 Click Apply\n7 Click Done\n8 From the top menu select the Telephony tab followed \nby External Lines\n9 From the left hand menu click on Route and click Add\n10 From the drop down list select IP Public, SIP A Profile Name: box \nappears\n11 Leave the Profile Name: as default and click Next\n12 Configure the following parameters:\nRoute Name: Assign a logical name\nRoute Number: 2\nNumber of Trunks: Provided by instructor\nRemote Proxy IP: IP Address of TIE system\nServer Numbers: 1\n13 Click Apply\n14 Click Done\n15 Click on the Pencil icon to edit your new route or click in \nthe box to select it and click Change\n16 Select the IP Public, SIP tab and in the Incoming \nTraffic section set Type of Accepted Calls: to \nRemote IP\n17 In the Addresses or Numbers to Match Incoming \nCall: section type the Remote Proxy IP address used in \nstep 12\n18 Click Apply\n19 Click Done"
+    },
+    {
+      "page": 42,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n8-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\n20 From the left hand menu click on Destination and click \nAdd\n21 Ensure that Destination is selected and click Next\n22 Ensure the external number series you just created is in \nthe Destination: drop down list\n23 Ensure your Route you just created is in the Route \nName: drop down list\n24 Click Next\n25 Set the Start Position for Digit Transmission to 1 As this is a TIE \nconnection you want to \nsend all digits dialled\n26 Click Apply\n27 Click Done\n28 Test the SIP Trunks by dialing one of your partners \nextension numbers."
+    },
+    {
+      "page": 43,
+      "content": "Module 9: Alarm and Fault Handling\n9-1\nModule 9: Alarm and Fault Handling\nLab 1 – Checking and clearing system alarms\nStep Task Expected Result \n1 Log into MTS using your MP Administrator\naccount\n2 Select Tools and click on Command Line.\nNote: if you have pop-up blocker enabled the \nwindow may be blocked from opening.\nThe command line window \nwill open in a new browser \nwindow.\n3 Type in alarm -p in the command dialog box and \nclick Apply\n4 A list of alarms will be displayed providing a brief \nexplanation of the alarm and an alarm code.\nThe alarm codes can be checked in the “Fault \nCodes” document (1/154 51-ANF 901 14) in the \nCPI documentation.\nSome alarms will have been \ngenerated during the system \ninstallation.\n5 To clear alarms on the system type alarm –e in the \ncommand dialog box and click Apply"
+    },
+    {
+      "page": 44,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n9-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2 – Viewing System Logs\nStep Task Expected Result \n1 Open WinSCP select the folder icon to open a \ndirectory.\n2 In the Open directory field type /var/log and click \nOK.\n3 Identify the localmessages and messges log files\n4 Now navigate to /opt/jboss/server/default/log\n5 Identify the log files\n6 The log files in the above 2 locations can be used \nfor troubleshooting purposes"
+    },
+    {
+      "page": 45,
+      "content": "Module 9: Alarm and Fault Handling\n9-3\nLab 3 – Directory Number Trace\nStep Task Expected Result \n1 Log into MTS using your MP Administrator\naccount\n2 Select Tools and click on Signal Tracing\n3 Click Add\n4 From the Trace Type: drop down list select \nDirectory Number and click Next\n5 In the Directory Number: field enter one of your \nextension numbers\n6 Click Apply\n7 Click Done\n8 Select the Green radio button next to Trace \nNumber 1 to start the trace\nYou will see Started in the \nStatus column\n9 Make a call from your extension to ensure there is \ndata in the trace file\n10 Click the Red radio button next to Trace Number 1\nto stop the trace\nYou will see Stopped in the \nStatus column\n11 Click Trace Info in the Download column and \nsave the file to your PC\nThis trace file could then be \nused for troubleshooting"
+    },
+    {
+      "page": 46,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n9-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 4 – SIP Trunk (Program Unit) Trace\nStep Task Expected Result \n1 Log into MTS using your MP Administrator\n2 Select Tools and click on Signal Tracing\n3 Click Add\n4 From the Trace Type: drop down list select Unit\nand click Next\n5 In the Unit Name: field select SIPLP\n6 Click Apply\n7 Click Done\n8 Select the Green radio button next to Unit: SIPLP\ntrace number to start the trace\nYou will see Started in the \nStatus column\n9 Make a call from one of your extensions to the \nexchange system\n10 Click the Red radio button next to the Unit: SIPLP\ntrace number to stop the trace\nYou will see Stopped in the \nStatus column\n11 Click Trade Info in the Download column and \nsave the file to your PC\nThis trace file could then be \nused for troubleshooting e.g. \nsearch for the number you \ndialed to follow the SIP trace"
+    },
+    {
+      "page": 47,
+      "content": "Module 10: Redundancy\n10-1\nModule 10: Redundancy\nLab 1 – Configure a new server and add it to the MX-ONE (Optional)\nStep Task Expected Result \n1 At the linux login prompt. Use the following information for \nyour first login.\nUsername: root\nPassword: changeme\n2 Type yast and ENTER.\n3 Set the Keyboard Layout and Date and Time followed by \na reboot \n4 At the linux Login prompt log back in to the server\n5 Once connected, type in net_setup and ENTER to begin \nthe installation\n6 Select Yes to configure the server now\n7 Select option 2 on this screen Other server (Other Lims)\nand press ENTER\n8 Select option 1 (Configure only ipv4) and press ENTER\n9 Enter the IP address information on this page.\n(Do NOT press enter or tab at this point. Navigate \nbetween the different fields using the arrow keys)\nThe information required will be provided to you by \nyour instructor. \n10 Once done, press tab to highlight the OK button and press \nENTER\n11 Enter a new root password (This MUST be the same as \non the main server)\n12 Confirm the new root password\n13 Enter a password for the mxone_admin user\n14 Confirm the mxone_admin password\n15 Enter a password for the mxone_user user\n16 Confirm the mxone_user password\n17 Press TAB to select the OK button and then press \nENTER\n18 Select NO and press ENTER\n19 Verify that your settings match what was provided by the \ninstructor. If they are correct select Yes and press ENTER\nto accept them. If they are not the same, use the arrow \nkeys to select NO and then press ENTER. You will now"
+    },
+    {
+      "page": 48,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n10-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nneed to start the configuration again.\nNote: These settings cannot be changed after this point \nwithout re-installing the system.\n20 When the prompt Action from this server SUCCESSFUL \nContinue installation from Master Server! is displayed \nleave this server and connect to the server 1 interface\n21 At the login as: prompt login using the mxone_admin\naccount\n22 At the mxone_admin@systemname:~> prompt type su\nto change to the superuser (root) account.\n23 When prompted enter the root account password You will now be \npresented with a \ndifferent colour #\nprompt\n24 Type mxone_maintenance and ENTER\n25 Using the arrow keys scroll down to server and select OK\n26 Scroll to add and select OK\n27 Ensure your standby server is listed under New Server \ndata file(s) received from: and type c\n28 When prompted enter the mxone_admin account \npassword and ENTER\n29 At the Server added to system successfully prompt \nselect OK"
+    },
+    {
+      "page": 49,
+      "content": "Module 10: Redundancy\n10-3\nLab 2 – Create a Standby Server and Cluster (Optional)\nStep Task Expected Result \n1 Scroll down to sby_server and select OK\n2 Scroll to add and select OK\n3 Select the standby server by pressing Space key and \nselect OK\n4 At the Standby server added to system successfully\nprompt select OK\n5 Scroll down to cluster and select OK\n6 Scroll to create and select OK\n7 Select the standby server by pressing Space key and \nselect OK\n8 Enter a clustername and select OK\n9 Select the 2 existing MX-ONE servers by pressing the \nSpace key and select OK\n10 Enter a new base IP address for your Server 1 – Provided \nby your instructor and select OK\n11 Enter a new base IP address for your Server 2 – Provided \nby your instructor and select OK\n12 When prompted to add the cluster select Yes\n13 Enter the mxone_admin account password and select OK\n14 At the Cluster <name> added successfully to the \nsystem prompt select OK"
+    },
+    {
+      "page": 50,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n10-4 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 3 – Configure Fallback and View Cluster Status\nStep Task Expected Result \n1 Scroll down to cluster and select OK\n2 Scroll down to change and select OK This option is also \nused if you wish to \nchange the server \npriority. This is not \nrequired in the \ntraining environment.\n3 Ensure fallback is selected and select OK\n4 Press the space bar to select the cluster and select OK\n5 Scroll down to automatic and press space to select it, \nselect OK\n6 When asked if you want to change the fallback type select \nYes\n7 Enter the mxone_admin account password and select OK\n8 When prompted that the fallback type has changed select \nOK\n9 Scroll to status and select OK\n10 Select the name of your cluster by pressing the Space key \nand select OK\n11 You will see your cluster server information, note the old \nbase IP addresses are now defined as Alias addresses \nagainst the running servers\n12 Press Enter\n13 Select Back\n14 Select Exit\n15\n16 Scroll to add and select OK\n17 Select the standby server by pressing Space key and \nselect OK"
+    },
+    {
+      "page": 51,
+      "content": "Module 10: Redundancy\n10-5\nLab 4 – Backup, Shutdown and Failover (Optional)\nStep Task Expected Result \n1 Log into MP using your MP Administrator account\n2 Complete a backup of both the MP and MTS databases\n3 Contact your Instructor who will shut down your main \nserver\n4 Once your main server is shut down you will need to wait \na short period for your sets to connect to the standby \nserver\nNote that you won't \nbe able to access MP \nor MTS anymore as \nthese features are \nnot redundant.\n5 Make a test call between extensions\n6 Make a test call over your SIP trunks\n7 To check the status of your servers open a Putty session \npointing to your Server 1 Alias address (the original Base \nIP address)\n8 Login as the mxone_admin account The login prompt will \nshow the name of \nyour standby server\n9 Type Alarm –p to view the current system alarms\n10 One of the alarms listed will have an Explanation of LIM is \nrunning on standby server\n11 When ready contact your instructor to power back on your \nmain server\n12 As you have set the fallback type to automatic the MX\u0002ONE system will automatically move functionality back to \nyour main server.\n13 Leave the system for a few minutes and then open a Putty \nsession to your Server 1 Alias address\n14 Login as the mxone_admin account\n15 At the mxone_admin@systemname:~> prompt type su\nto change to the superuser (root) account.\n16 When prompted enter the root account password You will now be\npresented with a \ndifferent colour #\nprompt\n17 Type mxone_maintenance and ENTER\n18 Scroll down to cluster and select OK\n19 Scroll down to status and select OK"
+    },
+    {
+      "page": 52,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n10-6 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\n20 Press the space bar to select your cluster and select OK\n21 You will see that the Alias address has moved back to \nyour main server\n22 Open up your browser and ensure you can log in to both \nMP and MTS\n23 Make a test call between extensions\n24 Make a test call over your SIP trunks\n25"
+    },
+    {
+      "page": 53,
+      "content": "Module 11: Redundancy\n11-1\nModule 11: Redundancy\nLab 1 – Configure an Emergency Destination\nStep Task Expected Result \n1\nLog into MTS using your MP Administrator account\n2 Click the Number Analysis tab followed by Number Plan\n3 From the left hand menu click on Number Series and \nclick Add\n4 Select External numbers and click Next\n5 In the External Destination field type the Emergency \nnumber for your region as specified by your instructor e.g. \n999 or 911\n6 Click Apply\n7 Click Done\n8 From the top menu select the Telephony tab followed by \nExternal Lines\n9 From the left hand menu click on Destination and click \nAdd\n10 Ensure that Destination is selected and click Next\n11 Ensure the external number series you just created in \nStep 4 is in the Destination: drop down list\n12 Ensure your outgoing Route is in the Route Name: drop \ndown list\n13 Click Next\n14 Ensure the Start Position for Digit Transmission is set \nto 1\n15 Select the box Use as Emergency Destination\n16 Click Apply\n17 Click Done"
+    },
+    {
+      "page": 54,
+      "content": "MiVoice MX-One Core Installation and Maintenance\n11-2 T-MXONE-6.0-C-IM-LL_LabWorkbook.docx\nLab 2 – Configure a Telephony Domain and Test A-Number \nPresentation\nStep Task Expected Result \n18 From the Telephony tab select IP Phone followed by \nTelephony Domain\n19 Click Add\n20 Enter the following information:\nTelephony Domain Name: Emergency\nTelephony Domain Subnet: Provided by \ninstructor\nEmergency Type of Number: Local Public\nEmergency A-Number: Provided by \ninstructor\nNote, the subnet \nused in the training \nenvironment is the \nsubnet of the internal \nMBG interface.\n21 Click Apply\n22 Click Done\n23 Inform your instructor that you are ready to test your \nemergency A-Number presentation.\n24 When requested by your instructor dial the emergency \nnumber e.g. 999 or 911\nThe instructor should \nsee your emergency \nA-Number presented \nas the CLI\n25 When requested dial your instructor directly The instructor should \nsee your specific \nextension number \npresented"
+    }
+  ],
+  "qa_pairs": [
+    {
+      "instruction": "Quels sont les trois composants principaux du système de communication MX-ONE ?",
+      "response": "Les trois composants principaux sont le MX-ONE Service Node (logiciel de contrôle d'appel), le Media Server (passerelle média logicielle) et les Media Gateways matérielles [1, 2]."
+    },
+    {
+      "instruction": "Quel système d'exploitation est utilisé pour le serveur de téléphonie MX-ONE ?",
+      "response": "Le système utilise SUSE Linux Enterprise Server (SLES), spécifiquement la version 11 64 bits dans les versions récentes [3, 4]."
+    },
+    {
+      "instruction": "Quel est le rôle du Service Node Manager (anciennement MTS) ?",
+      "response": "Il s'agit de l'interface utilisateur web utilisée pour la configuration et la gestion du système de téléphonie, située exclusivement sur le Serveur 1 [5, 6]."
+    },
+    {
+      "instruction": "Quelle est la capacité de montée en charge (scalability) du système MX-ONE ?",
+      "response": "Le système est hautement flexible et peut passer de 50 à 500 000 utilisateurs dans un seul système [7, 8]."
+    },
+    {
+      "instruction": "Quels sont les protocoles utilisés pour le plan de contrôle (signalisation) ?",
+      "response": "Les protocoles incluent SIP (port 5060), SIP-TLS (port 5061), H.323 et SCTP (ports 2816/2818) [9, 10]."
+    },
+    {
+      "instruction": "Quelle est la plage de ports UDP utilisée pour le transport du média (RTP) ?",
+      "response": "La plage de ports RTP standard pour le transport de la voix est 10000-20000 [9, 10]."
+    },
+    {
+      "instruction": "Quelle commande Linux permet de lancer l'installation et la configuration réseau initiale ?",
+      "response": "La commande à exécuter en tant que root est 'net_setup' ou l'exécution du script 'sn_setup.sh' [11, 12]."
+    },
+    {
+      "instruction": "Quelle est la configuration réseau recommandée pour les interfaces eth0 et eth1 dans VMware ?",
+      "response": "L'interface eth0 (Management) doit être en mode NAT (VMnet8) et eth1 (SIP/Media) en mode Bridged (VMnet0) [13, 14]."
+    },
+    {
+      "instruction": "Pourquoi l'interface de management eth0 est-elle mise en mode NAT ?",
+      "response": "Le mode NAT permet à la VM d'utiliser l'IP de l'hôte pour communiquer avec l'extérieur tout en restant isolée pour l'administration sécurisée via SNM et SSH [13]."
+    },
+    {
+      "instruction": "Comment vérifier l'état des licences sur le Service Node ?",
+      "response": "Il faut utiliser la commande 'license_status' dans le terminal ou via l'interface de ligne de commande (CLI) du SNM [15, 16]."
+    },
+    {
+      "instruction": "Quelle est la première condition de base (prérequis) pour pouvoir créer une extension ?",
+      "response": "Il faut d'abord définir une série de numéros (Number Series) comme numéros de répertoire internes dans le plan de numérotation [17, 18]."
+    },
+    {
+      "instruction": "Qu'est-ce qu'un Common Service Profile (CSP) ?",
+      "response": "Le CSP définit les privilèges et les paramètres (droits d'appels, services) pour toutes les extensions génériques comme le SIP ou le H.323 [17, 19]."
+    },
+    {
+      "instruction": "Où se gère le plan de numérotation dans le Service Node Manager ?",
+      "response": "On y accède via la navigation : Number Analysis > Number Plan > Number Series [18, 20]."
+    },
+    {
+      "instruction": "Étape 1 de la création d'extension : Comment ajouter une série de numéros via SNM ?",
+      "response": "Allez dans Number Analysis > Number Plan > Number Series, cliquez sur 'Add', sélectionnez 'Internal Numbers' et entrez la plage (ex: 1000-2000) [21, 22]."
+    },
+    {
+      "instruction": "Étape 2 de la création d'extension : Comment créer un profil de service (CSP) ?",
+      "response": "Allez dans Telephony > Extensions > Common Service Profiles, cliquez sur 'Add', nommez le profil (ex: SIP Extensions) et validez les catégories par défaut [18, 22]."
+    },
+    {
+      "instruction": "Étape 3 de la création d'extension : Comment créer l'extension logique dans SNM ?",
+      "response": "Naviguez vers Telephony > Extensions, cliquez sur 'Add', choisissez le type 'SIP', entrez le numéro et sélectionnez le CSP créé précédemment [23, 24]."
+    },
+    {
+      "instruction": "Étape 4 de la création d'extension : Comment configurer ou définir le mot de passe SIP ?",
+      "response": "Le mot de passe SIP ne se configure pas en ligne de commande. Il correspond au champ 'Password' ou 'Keyword' (mot de passe de l'utilisateur) configuré lors de la création ou de l'édition de l'utilisateur associé à l'extension dans Manager Provisioning (MP > Users > User > Add). C'est ce mot de passe utilisateur (keyword) qui est utilisé par le poste SIP comme mot de passe d'authentification pour s'enregistrer auprès de MX-ONE [27, 29]."
+    },
+    {
+      "instruction": "Quelle est la différence entre une extension SIP et une extension H.323 ?",
+      "response": "L'extension SIP est la norme moderne supportant les codecs récents et les softphones, tandis que H.323 est un protocole hérité utilisé pour l'interopérabilité avec d'anciens systèmes [26, 27]."
+    },
+    {
+      "instruction": "Comment créer une extension SIP directement via la CLI (ligne de commande) ?",
+      "response": "Exécutez : 'extension -add -extension [numéro] -type SIP -profile \"Standard SIP\"' [23]."
+    },
+    {
+      "instruction": "Quel outil est utilisé pour associer une extension à un utilisateur physique ?",
+      "response": "On utilise le Provisioning Manager (PM) pour lier le nom de l'utilisateur à son numéro d'extension et ses autres services [28, 29]."
+    },
+    {
+      "instruction": "Comment ajouter une extension existante à un utilisateur dans Provisioning Manager ?",
+      "response": "Dans PM, allez dans Users > User > Add, remplissez les informations d'identité, puis à l'étape 'Service Summary', saisissez le numéro dans 'Assign Existing Extension' [30, 31]."
+    },
+    {
+      "instruction": "Est-il possible de créer une extension en même temps que l'utilisateur dans PM ?",
+      "response": "Oui, dans l'onglet 'Service Summary' de la création d'utilisateur, cliquez sur 'Add' à côté de 'Add New Extension' [31, 32]."
+    },
+    {
+      "instruction": "Quels sont les privilèges requis pour ajouter des téléphones dans PM ?",
+      "response": "Il faut disposer d'un compte avec des privilèges de 'Service Provider' ou de 'Reseller' ; les comptes SuperUser ne peuvent pas ajouter de téléphones directement [33, 34]."
+    },
+    {
+      "instruction": "Comment créer des extensions en masse (bulk) via CLI ?",
+      "response": "Il faut d'abord initier la série avec 'number_initiate', puis créer les profils avec 'extension_profile' et enfin déclarer les extensions comme SIP avec 'ip_extension' [35, 36]."
+    },
+    {
+      "instruction": "Quelle commande CLI définit une plage d'extensions comme étant de protocole SIP ?",
+      "response": "La commande est : 'ip_extension -i -d [début]..[fin] --protocol SIP' [36, 37]."
+    },
+    {
+      "instruction": "Où sont stockés les fichiers de configuration (.cfg) pour les téléphones IP Mitel ?",
+      "response": "Ils sont stockés sur le 'IP Phone SW Server' (souvent colocalisé sur le Service Node) [38, 39]."
+    },
+    {
+      "instruction": "Comment un téléphone IP obtient-il automatiquement l'adresse du serveur de configuration ?",
+      "response": "Il utilise généralement les options DHCP 66, 43 ou 160 pour recevoir l'URL du serveur de logiciel [40, 41]."
+    },
+    {
+      "instruction": "Quel est le login et mot de passe par défaut de l'interface web des téléphones Mitel 6700i/6800i ?",
+      "response": "L'identifiant est 'admin' et le mot de passe par défaut est '22222' [42, 43]."
+    },
+    {
+      "instruction": "Dans Zoiper ou MicroSIP, que faut-il saisir dans le champ 'Domain' ?",
+      "response": "Il faut saisir l'adresse IP de l'interface eth1 (Bridged) du Service Node [44]."
+    },
+    {
+      "instruction": "Quels sont les trois codecs audio prioritaires recommandés ?",
+      "response": "Priorité 1 : G.711 A-law, Priorité 2 : G.729, Priorité 3 : G.722 [44]."
+    },
+    {
+      "instruction": "Comment configurer une ligne de signalisation partagée (SCA) ?",
+      "response": "Dans PM, modifiez l'extension, allez dans 'Function Keys', sélectionnez une touche et choisissez la fonction 'SCA - Shared call appearance' [45, 46]."
+    },
+    {
+      "instruction": "Qu'est-ce que le service 'Parallel Ringing' (Forking) ?",
+      "response": "Ce service permet de faire sonner jusqu'à quatre terminaux simultanément pour un même numéro d'extension [47, 48]."
+    },
+    {
+      "instruction": "Comment ajouter une extension secondaire pour le Parallel Ringing ?",
+      "response": "Dans PM, modifiez l'extension primaire, cliquez sur 'Advanced' et saisissez le numéro de l'extension secondaire dans le champ 'Secondary Directory Number 1' [49, 50]."
+    },
+    {
+      "instruction": "Quelle commande CLI permet d'afficher la liste des cartes (boards) dans le châssis ?",
+      "response": "Utilisez la commande 'board_list' ou 'SYEVP' dans le shell mdsh [51, 52]."
+    },
+    {
+      "instruction": "Comment créer un Hunt Group (Groupe de recherche) ?",
+      "response": "Dans SNM, allez dans Telephony > Groups > Hunt Group, cliquez sur 'Add', choisissez un numéro pilote et définissez l'ordre de sélection (ex: Longest free) [53, 54]."
+    },
+    {
+      "instruction": "Comment ajouter des membres à un Hunt Group ?",
+      "response": "Dans SNM, allez dans Telephony > Groups > Hunt Group Member et ajoutez les extensions souhaitées au groupe créé [53]."
+    },
+    {
+      "instruction": "Quel est le but d'un SIP Trunk ?",
+      "response": "Il permet d'interconnecter le système MX-ONE avec des réseaux publics (opérateurs) ou d'autres PBX via le protocole SIP [55, 56]."
+    },
+    {
+      "instruction": "Comment configurer une route vers un opérateur SIP ?",
+      "response": "Dans SNM, allez dans Telephony > External Lines > Route, ajoutez une route de type 'IP Public, SIP' et renseignez l'IP du proxy distant [57, 58]."
+    },
+    {
+      "instruction": "Quelle manipulation sur les chiffres (ADC) est nécessaire pour un accès externe avec le préfixe 9 ?",
+      "response": "Il faut configurer la destination pour que la transmission commence à la position 2 ('Start Position for Digit Transmission : 2') afin de supprimer le 9 [59, 60]."
+    },
+    {
+      "instruction": "Comment diagnostiquer un problème d'enregistrement d'extension ?",
+      "response": "Vérifiez la connectivité (ping), l'existence de l'extension dans SNM, les paramètres SIP du softphone et les logs système dans '/var/log/eri_sn/sip.log' [61, 62]."
+    },
+    {
+      "instruction": "Quelle commande CLI permet de voir les ressources RTP occupées ?",
+      "response": "Exécutez 'rtp_resource -print' ou 'rtp_resource -lim all' pour voir l'état des ports [63, 64]."
+    },
+    {
+      "instruction": "Que faire si un appel est établi mais qu'il n'y a pas d'audio (No audio) ?",
+      "response": "Vérifiez que la plage de ports RTP 10000-20000 est ouverte sur le pare-feu et que les codecs sont correctement négociés [65, 66]."
+    },
+    {
+      "instruction": "Comment sauvegarder la configuration du système immédiatement ?",
+      "response": "Utilisez la commande 'config_mirror' suivie de 'eri_sn_safety_backup' pour archiver les données dans un fichier [67, 68]."
+    },
+    {
+      "instruction": "Où se trouve le fichier de sauvegarde après une commande 'eri_sn_safety_backup' ?",
+      "response": "Le fichier est généralement créé dans le répertoire '/local/home/mxone_admin' [68]."
+    },
+    {
+      "instruction": "Quel port TCP est utilisé pour la connexion sécurisée HTTPS au Service Node Manager ?",
+      "response": "Le port utilisé est le port 443 [10, 69]."
+    },
+    {
+      "instruction": "Comment forcer le système à utiliser HTTP (port 80) au lieu de HTTPS ?",
+      "response": "Exécutez la commande 'webserver_config' en tant que root et choisissez l'option 'Use HTTP' [70, 71]."
+    },
+    {
+      "instruction": "Quel est l'utilisateur Linux par défaut pour l'administration complète du système ?",
+      "response": "L'utilisateur est 'mxone_admin', mais le compte 'root' est requis pour certaines tâches de bas niveau [72, 73]."
+    },
+    {
+      "instruction": "Pourquoi est-il impossible de se connecter directement en 'root' à distance ?",
+      "response": "Pour des raisons de sécurité, l'accès direct root via SSH est désactivé ; il faut se connecter en 'mxone_admin' puis utiliser 'su -' ou 'sudo' [74, 75]."
+    },
+    {
+      "instruction": "Comment ajouter un serveur secondaire (Standby) à un cluster existant ?",
+      "response": "Utilisez l'outil 'mxone_maintenance', allez dans le menu 'server' puis 'add', et suivez les instructions de synchronisation depuis le Serveur 1 [76, 77]."
+    },
+    {
+      "instruction": "Comment configurer un numéro d'urgence (ex: 911) ?",
+      "response": "Créez une série de numéros externes, ajoutez une destination correspondante et cochez la case 'Use as Emergency Destination' dans SNM [78, 79]."
+    },
+    {
+      "instruction": "Qu'est-ce qu'une extension analogique (ATS) ?",
+      "response": "C'est une ligne téléphonique classique connectée via une carte ELU34 qui fournit du -48 VDC et gère la signalisation DTMF [80, 81]."
+    },
+    {
+      "instruction": "Comment identifier les circuits physiques vacants pour les téléphones analogiques ?",
+      "response": "Dans SNM, allez dans System > Hardware > Equipment Vacancies et sélectionnez le type 'analog' [82, 83]."
+    },
+    {
+      "instruction": "Comment modifier une catégorie commune (Common Category) ?",
+      "response": "Allez dans Telephony > Extensions > Common Category, cliquez sur l'icône crayon ou 'Change This' pour modifier les caractéristiques de trafic ou de service [84, 85]."
+    },
+    {
+      "instruction": "Que signifie le paramètre 'STARTMODE=auto' dans ifcfg-eth1 ?",
+      "response": "Cela garantit que l'interface réseau s'active automatiquement dès le démarrage du serveur Linux [86, 87]."
+    },
+    {
+      "instruction": "Comment redémarrer les services réseau sous SLES 11 ?",
+      "response": "Utilisez la commande 'service network restart' ou 'systemctl restart network' selon la version précise [86]."
+    },
+    {
+      "instruction": "Quelle commande permet d'obtenir de l'aide sur tous les paramètres du profil d'extension ?",
+      "response": "Tapez 'extension_profile --help-complete' dans le terminal [88, 89]."
+    },
+    {
+      "instruction": "Quelle est la durée de validité habituelle d'une certification MiVoice MX-ONE ?",
+      "response": "Elle est généralement valable pendant 2 ans [90]."
+    },
+    {
+      "instruction": "Où configurer les serveurs NTP pour la synchronisation horaire ?",
+      "response": "Il faut éditer le fichier '/etc/ntp.conf' et ajouter les adresses des serveurs de temps [86]."
+    },
+    {
+      "instruction": "Comment vérifier que le Provisioning Manager est bien synchronisé avec le Service Node ?",
+      "response": "Dans PM, allez dans System > Data Management > Compare with Subsystem et vérifiez qu'aucune différence n'est affichée [91]."
+    },
+    {
+      "instruction": "Quel outil permet de capturer le trafic réseau pour analyse (sniffing) ?",
+      "response": "On utilise Wireshark sur PC ou la commande 'tcpdump' directement sur le serveur Linux [92, 93]."
+    },
+    {
+      "instruction": "Comment créer une extension SIP générique sans terminal physique ?",
+      "response": "Il suffit de créer l'extension dans SNM sans l'associer à une adresse MAC ou un IPEI ; elle reste alors 'virtuelle' [26, 94]."
+    },
+    {
+      "instruction": "Quelle commande permet de changer le propriétaire d'un fichier de licence vers 'eri_sn_d' ?",
+      "response": "La commande est 'chown eri_sn_d:eri_sn_g [nom_du_fichier]' [95]."
+    },
+    {
+      "instruction": "Comment importer l'appliance virtuelle MX-ONE dans VMware ?",
+      "response": "Allez dans File > Open, sélectionnez le fichier .ova, nommez la VM et cliquez sur 'Import' [96, 97]."
+    },
+    {
+      "instruction": "Combien de vCPU sont recommandés pour une installation standard ?",
+      "response": "La configuration standard nécessite au moins 2 vCPUs [98]."
+    },
+    {
+      "instruction": "Quel type de provisionnement de disque est recommandé pour de meilleures performances ?",
+      "response": "Le mode 'Thick Provisioned' est recommandé pour éviter les risques de dépassement et assurer de meilleures performances [98]."
+    },
+    {
+      "instruction": "Comment vérifier les alarmes système actives ?",
+      "response": "Utilisez la commande 'alarm -p' dans le shell mdsh [99]."
+    },
+    {
+      "instruction": "Quel protocole est utilisé pour la communication interne entre le Service Node et le Media Server ?",
+      "response": "Le protocole SCTP (ports 2816 et 2818) est utilisé pour le contrôle média [9, 10]."
+    },
+    {
+      "instruction": "Comment ajouter un Media Server intégré dans SNM ?",
+      "response": "Allez dans System > Hardware > Media Gateway, cliquez sur 'Add', choisissez 'MGU' et entrez l'adresse IP du système [100, 101]."
+    },
+    {
+      "instruction": "Où définir les serveurs DNS secondaires du Service Node ?",
+      "response": "Dans le fichier de configuration réseau '/etc/sysconfig/network/ifcfg-eth0' via les paramètres DNS1 et DNS2 [86]."
+    },
+    {
+      "instruction": "Comment se déconnecter proprement de la session SSH ?",
+      "response": "Tapez 'exit' ou utilisez le raccourci Ctrl+D [75]."
+    },
+    {
+      "instruction": "Quelle commande permet de voir les journaux (logs) de signalisation SIP en temps réel ?",
+      "response": "Utilisez 'tail -f /var/log/eri_sn/sip.log' [61, 62]."
+    },
+    {
+      "instruction": "Comment activer une trace sur le processus de signalisation SIPLP ?",
+      "response": "Dans SNM, allez dans Tools > Signal Tracing, ajoutez une trace de type 'Unit' et sélectionnez 'SIPLP' [102, 103]."
+    },
+    {
+      "instruction": "Comment réinitialiser un téléphone Mitel 6867i aux paramètres d'usine ?",
+      "response": "Accédez à l'interface web du téléphone, allez dans Operation > Reset et cliquez sur 'Restore to Factory Defaults' [104, 105]."
+    },
+    {
+      "instruction": "Comment enregistrer un téléphone DECT sur le système ?",
+      "response": "Dans SNM, allez dans Telephony > DECT > Subscribers, ajoutez l'IPEI du combiné et définissez un code PIN d'appairage [106, 107]."
+    },
+    {
+      "instruction": "Où configurer le renvoi d'appel (Follow-me) ?",
+      "response": "Il peut être configuré dans le CSP (Call Diversion Category) ou activé par l'utilisateur via le code de service *21* [108, 109]."
+    },
+    {
+      "instruction": "Comment vérifier si le service NTP fonctionne correctement ?",
+      "response": "Utilisez la commande 'ntpq -p' pour voir l'état de synchronisation avec les serveurs de temps [86]."
+    },
+    {
+      "instruction": "Quel est le mot de passe initial du compte root lors du premier déploiement ?",
+      "response": "Le mot de passe par défaut est généralement 'changeme' ou 'Ericsson', mais il doit être changé au premier login [73, 110]."
+    },
+    {
+      "instruction": "Comment augmenter la sécurité d'une connexion SSH pour un utilisateur ?",
+      "response": "On peut restreindre la connexion à une adresse IP spécifique ou forcer une commande unique dans le fichier de clés publiques [111]."
+    },
+    {
+      "instruction": "Quelle est la commande pour mettre à jour la licence après avoir remplacé le fichier lic.dat ?",
+      "response": "Il faut exécuter la commande 'license_reread' sur le Serveur 1 [112, 113]."
+    },
+    {
+      "instruction": "Quel outil web est recommandé pour le dépannage SIP visuel ?",
+      "response": "L'interface SNM propose un outil de 'Signal Tracing' qui permet de télécharger des fichiers de trace lisibles par Wireshark [103, 114]."
+    },
+    {
+      "instruction": "Comment définir une touche de raccourci pour le 'diversion' sur un poste physique ?",
+      "response": "Dans PM, modifiez l'extension, allez dans 'Function Keys', choisissez une touche libre et affectez la fonction système appropriée [46, 115]."
+    },
+    {
+      "instruction": "Comment accéder directement au Manager Provisioning si MTS est aussi présent ?",
+      "response": "Par défaut, PM répond à la racine ou via le suffixe '/mp' (ex: https://IP/mp) [116]."
+    },
+    {
+      "instruction": "Quel est le but de la commande 'pu_add' ?",
+      "response": "Elle permet d'ajouter dynamiquement des unités de programme (PU) à un LIM spécifique [117]."
+    },
+    {
+      "instruction": "Comment créer une extension SIP pour un utilisateur mobile (Mobile Extension) ?",
+      "response": "Créez une extension de type 'Mobile' dans PM et associez-la au numéro public du mobile de l'utilisateur [118, 119]."
+    },
+    {
+      "instruction": "Quelle est l'utilité du service 'Hunt Group' ?",
+      "response": "Il permet de distribuer les appels entrants vers un groupe d'extensions via un numéro commun (numéro pilote) [53, 120]."
+    },
+    {
+      "instruction": "Comment supprimer une extension de la base de données via CLI ?",
+      "response": "Utilisez la commande 'extension -e -extension [numéro]' [121, 122]."
+    },
+    {
+      "instruction": "Où se configurent les adresses IP alias pour la redondance DNS/LDAP ?",
+      "response": "Elles sont configurées lors de l'exécution de 'net_setup' sur le Serveur 1 [123]."
+    },
+    {
+      "instruction": "Comment changer la résolution d'écran dans l'installateur SLES ?",
+      "response": "Appuyez sur la touche F3 lors du démarrage de l'installation pour choisir 800x600 ou 1024x768 [124]."
+    },
+    {
+      "instruction": "Quelle commande Linux permet de redémarrer le système immédiatement ?",
+      "response": "Utilisez la commande 'init 6' ou 'reboot' [125, 126]."
+    },
+    {
+      "instruction": "Comment vérifier les routes IP configurées sur le système ?",
+      "response": "Tapez 'ip route show' ou 'netstat -rn' dans le terminal Linux [127]."
+    },
+    {
+      "instruction": "Comment activer le service 'Free Seating' pour une extension ?",
+      "response": "Cochez l'option 'Service License: Free Seating' dans la catégorie de service du CSP [18]."
+    },
+    {
+      "instruction": "Comment configurer un Extra Directory Number (EDN) sur un softphone ?",
+      "response": "Dans PM, allez dans les touches de fonction de l'extension et affectez le type 'EDN - Extra directory number' à une touche libre [128, 129]."
+    },
+    {
+      "instruction": "Quelle commande affiche les statistiques détaillées d'une unité de programme ?",
+      "response": "Utilisez 'diagnostic_print' suivi du nom de l'unité [130]."
+    },
+    {
+      "instruction": "Comment configurer le serveur de noms (DNS) par défaut ?",
+      "response": "Éditez le fichier '/etc/resolv.conf' et ajoutez les lignes 'nameserver [IP]' [131]."
+    },
+    {
+      "instruction": "Quelle est la commande pour forcer un basculement de serveur (failover) en test ?",
+      "response": "Utilisez 'sn_config -test -failover' pour simuler une panne et vérifier la redondance [132]."
+    },
+    {
+      "instruction": "Quel est le port par défaut utilisé par WinSCP pour le transfert de fichiers ?",
+      "response": "WinSCP utilise le port 22 (protocole SFTP/SSH) [133, 134]."
+    },
+    {
+      "instruction": "Comment vérifier l'espace disque disponible sur le serveur ?",
+      "response": "Utilisez la commande Linux 'df -h' [135]."
+    },
+    {
+      "instruction": "Où se trouve le fichier de configuration principal du démon DNS 'named' ?",
+      "response": "Le fichier se trouve dans '/etc/named.conf' [136]."
+    },
+    {
+      "instruction": "Comment démarrer manuellement le service DNS ?",
+      "response": "Utilisez 'rcnamed start' ou '/etc/init.d/named start' [131, 137]."
+    },
+    {
+      "instruction": "Comment vérifier la version logicielle exacte du Service Node ?",
+      "response": "Regardez le nom du dossier dans '/etc/opt/eri_sn' ou utilisez la commande 'status' [133, 138]."
+    },
+    {
+      "instruction": "Pourquoi est-il nécessaire de créer un compte avec le profil 'Service Provider' ou 'Gestionnaire de sécurité (Security Manager)' avant de créer une extension ?",
+      "response": "Le compte Administrateur par défaut (SuperUser) de Manager Provisioning (MP) ne possède pas les droits requis pour créer ou modifier des extensions. Pour des raisons de sécurité du système, il est obligatoire de créer un utilisateur dédié, de le déclarer comme administrateur et de lui attribuer le profil de sécurité 'SERVICE PROVIDER' (ou Gestionnaire de sécurité / Security Manager). Toutes les opérations ultérieures sur les extensions doivent être effectuées en étant connecté avec ce compte [97]."
+    },
+    {
+      "instruction": "Quelles sont les étapes pour créer un compte administrateur 'Service Provider' / 'Gestionnaire de sécurité (Security Manager)' dans MP ?",
+      "response": "1. Connectez-vous à MP en tant qu'administrateur par défaut.\n2. Allez dans l'onglet Users > User et cliquez sur Add.\n3. Saisissez le nom (ex: 'Service Provider'), l'identifiant et le mot de passe, puis associez le département et cliquez sur Apply > Done.\n4. Allez dans Administrators > Administrator, cliquez sur Add, recherchez l'utilisateur créé avec '*' et sélectionnez-le.\n5. Dans la fenêtre de paramètres, réglez 'Security Profile' sur 'Service Provider' (Gestionnaire de sécurité).\n6. Définissez 'Access to Department(s)' sur 'All' et 'Access to Subsystems in Location(s)' sur 'All', puis cliquez sur Apply > Done [97]."
+    },
+    {
+      "instruction": "Comment créer une extension après avoir configuré le Gestionnaire de sécurité (Security Manager) ?",
+      "response": "1. Déconnectez-vous de MP et reconnectez-vous avec le compte 'Service Provider' / 'Gestionnaire de sécurité' créé au préalable.\n2. Allez dans Services > Extension > Add.\n3. Choisissez le Feature Level (ex: Premium) et sélectionnez un numéro d'extension libre dans la plage configurée.\n4. Sélectionnez le serveur et associez le CSP (Common Service Profile) créé précédemment (ex: 'SIP Extensions'), puis cliquez sur Apply > Done [105]."
+    }
+  ],
+  "metadata": {
+    "total_pages": 52,
+    "total_qa": 103,
+    "topic": "MiVoice MX-ONE v6.0",
+    "focus": "Extensions creation, system configuration, labs"
+  }
+}
